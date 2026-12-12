@@ -113,6 +113,7 @@ function loadTable() {
     document.getElementById('trendline').checked;
   
   chart.draw(view, options);
+  console.log('table loaded');
   console.log(options);
   });
 }
@@ -144,5 +145,5 @@ function updateSlider() {
 
   // 更新文字顯示
   rangeText.textContent = `${minVal} ~ ${maxVal}`;
-  console.log('slider updated')
+  console.log('slider updated');
 }
