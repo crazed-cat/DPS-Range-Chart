@@ -107,7 +107,7 @@ function loadTable() {
     document.getElementById('logToggle').checked;
 
   options.trendlines =
-      document.getElementById('trendToggle').checked
+      document.getElementById('trendline').checked
       ? { 0: { type: 'exponential' } }
       : {};
   
