@@ -25,6 +25,12 @@ function init() {
     hAxis: { title: '射程(接觸點)' },
     vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
     legend: { position: 'top' },
+    trendlines: {
+      0: {
+        type: 'exponential',
+        visibleInLegend: false,
+      }
+    },
     explorer: {
       actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
       axis: 'both',
@@ -44,6 +50,10 @@ function init() {
 
   document
     .getElementById('metaOnly')
+    .addEventListener('change', loadTable);
+
+  document
+    .getElementById('trendline')
     .addEventListener('change', loadTable);
 
   document
@@ -100,6 +110,9 @@ function loadTable() {
   
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
+
+  options.trendlines.visibleInLegent =
+    document.getElementById('trendline').checked;
   
   chart.draw(view, options);
   });
