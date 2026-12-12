@@ -108,7 +108,7 @@ function loadTable() {
 
   options.trendlines =
       document.getElementById('trendline').checked
-      ? { 0: { type: 'exponential' } }
+      ? { 0: { type: 'exponential' } },
       : {};
   
   chart.draw(view, options);
