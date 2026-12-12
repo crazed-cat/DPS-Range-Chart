@@ -27,7 +27,7 @@ function init() {
     legend: { position: 'top' },
     trendlines: {
       type: 'exponential',
-      visibleInLegend: false
+      visibleInLegend: true
     },
     explorer: {
       actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
