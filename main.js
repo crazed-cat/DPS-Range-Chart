@@ -113,8 +113,7 @@ function loadTable() {
     document.getElementById('trendline').checked;
   
   chart.draw(view, options);
-  console.log('table loaded');
-  console.log(options);
+  console.log('loaded');
   });
 }
 
