@@ -114,6 +114,7 @@ function loadTable() {
   
   chart.draw(view, options);
   console.log('loaded');
+  console.log(options);
   });
 }
 
