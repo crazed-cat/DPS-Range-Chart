@@ -26,10 +26,8 @@ function init() {
     vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
     legend: { position: 'top' },
     trendlines: {
-      0: {
-        type: 'exponential',
-        visibleInLegend: false,
-      }
+      type: 'exponential',
+      visibleInLegend: false,
     },
     explorer: {
       actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
@@ -111,7 +109,7 @@ function loadTable() {
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
 
-  options.trendlines.0.visibleInLegend =
+  options.trendlines.visibleInLegend =
     document.getElementById('trendline').checked;
   
   chart.draw(view, options);
