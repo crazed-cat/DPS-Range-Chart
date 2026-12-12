@@ -111,7 +111,7 @@ function loadTable() {
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
 
-  options.trendlines.visibleInLegent =
+  options.trendlines.0.visibleInLegent =
     document.getElementById('trendline').checked;
   
   chart.draw(view, options);
