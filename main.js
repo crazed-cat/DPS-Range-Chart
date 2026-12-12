@@ -25,7 +25,7 @@ function init() {
     hAxis: { title: '射程(接觸點)' },
     vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
     legend: { position: 'top' },
-    trendlines: { 0: { type: 'exponential' } },
+    trendlines: {},
     explorer: {
       actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
       axis: 'both',
