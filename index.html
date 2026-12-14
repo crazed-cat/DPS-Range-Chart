@@ -123,6 +123,15 @@
   </label>
 
   <label>
+  升攻算法：
+  <select id="traitSelector">
+    <option value="origin">升攻前</option>
+    <option value="weighted">加權計算</option>
+    <option value="boosted">升攻後</option>
+  </select>
+  </label>
+
+  <label>
     <input type="checkbox" id="logToggle">對數座標
   </label>
   <label>
@@ -157,6 +166,7 @@
   使用滑鼠滾輪可以縮放，
   右鍵可重置縮放倍率
   <br>
+  關於加權計算：
   會升攻的貓以升攻前後加權平均計算，
   權重正比於攻擊力*對應KB數，
   其中死前存活會視為0.5個KB(KB線和升攻線不同的會手動微調)
