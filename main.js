@@ -100,10 +100,10 @@ function loadTable() {
   for (let i = 1; i < initData.getNumberOfRows(); i++) {
     if (initData.getValue(i, 6) >= filter && initData.getValue(i, 7)>minSlider.value*30 && initData.getValue(i, 7)<maxSlider.value*30) {
 			rawData.push([
-				initData.getValue(r, 1),
-				initData.getValue(r, 2),
-				initData.getValue(r, type),
-				initData.getValue(r, 8)
+				initData.getValue(i, 1),
+				initData.getValue(i, 2),
+				initData.getValue(i, type),
+				initData.getValue(i, 8)
 			]);
     }
   }
