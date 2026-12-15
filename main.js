@@ -49,7 +49,7 @@ function init() {
       categoryCount: {
         type: 'line',
 		lineWidth: 0,
-		pointSize: 0,
+		pointSize: 0.001,
         pointsVisible: false
       }
     },  
@@ -134,15 +134,15 @@ function loadTable() {
       ? {
       categoryCount: {
         type: 'line',
-		lineWidth: 0,
-		pointSize: 0,
+		lineWidth: 2,
+		pointSize: 0.001,
         pointsVisible: false
       }}
       : {
       categoryCount: {
         type: 'line',
 		lineWidth: 0,
-		pointSize: 0,
+		pointSize: 0.001,
         pointsVisible: false
       }}
   
