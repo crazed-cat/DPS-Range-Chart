@@ -94,7 +94,7 @@ function loadTable() {
   
   let rawData = initData;
 
-  filter=document.getElementById('metaOnly').checked
+  let filter=document.getElementById('metaOnly').checked
   ? 1:0;
   const rows = [];
 
