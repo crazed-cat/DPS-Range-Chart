@@ -48,8 +48,8 @@ function init() {
     series: {
       categoryCount: {
         type: 'line',
-		lineWidth: 0,
-		pointSize: 0.001,
+		lineWidth: 2,
+		pointSize: 0,
         pointsVisible: false
       }
     },  
@@ -129,22 +129,22 @@ function loadTable() {
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
 
-  options.series =
-      document.getElementById('trendline').checked
-      ? {
-      categoryCount: {
-        type: 'line',
-		lineWidth: 2,
-		pointSize: 0.001,
-        pointsVisible: false
-      }}
-      : {
-      categoryCount: {
-        type: 'line',
-		lineWidth: 0,
-		pointSize: 0.001,
-        pointsVisible: false
-      }}
+  // options.series =
+  //     document.getElementById('trendline').checked
+  //     ? {
+  //     categoryCount: {
+  //       type: 'line',
+		// lineWidth: 2,
+		// pointSize: 0.001,
+  //       pointsVisible: false
+  //     }}
+  //     : {
+  //     categoryCount: {
+  //       type: 'line',
+		// lineWidth: 0,
+		// pointSize: 0.001,
+  //       pointsVisible: false
+  //     }}
   
   chart.draw(result.data, options);
 	} catch (error) {
