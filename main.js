@@ -122,7 +122,7 @@ function loadTable() {
   
   chart.draw(result.data, options);
 	} catch (error) {
-    document.chart.innerHTML =
+    document.getElementById('chart_div').innerHTML =
       '<pre style="color:red; white-space:pre-wrap;">' +
       String(error.stack || error) +
       '</pre>';
