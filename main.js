@@ -148,19 +148,16 @@ function loadTable() {
 }
 
 function createGroupedScatterData(rawData) {
-
-  // 1. 建立 DataTable
-  const data = new google.visualization.DataTable();
-  data.addColumn('number', '射程(接觸點)');
-
-  // 2. 找出所有不同的類別
+  // 找出所有不同的類別
   const categories = [
     ...new Set(
       rawData.map(row => Number(row[3]))
     )
   ].sort((a, b) => a - b);
 
-  // 3. 每個類別建立一個 Y 欄位
+  // 建立 DataTable
+  const data = new google.visualization.DataTable();
+  data.addColumn('number', '射程(接觸點)');
   categories.forEach(x => {
     data.addColumn('number', `${categoryNames[x]}`);
     data.addColumn({
@@ -168,7 +165,30 @@ function createGroupedScatterData(rawData) {
     });
   });
 
-  // 4. 將原始資料依照類別放入對應欄位
+  // 建立一列，先全部填入 null
+  const newRow = [
+    x,
+    ...categories.flatMap(() => [null, null])
+  ];
+  // 新增一個趨勢線 Series
+  data.addColumn('number', '趨勢線');
+
+  // 計算所有類別共同的指數趨勢線
+  const regression = calculatePooledTrendline(rawData);
+  const sampleCount = 280;
+
+  for (let i = 0; i <= sampleCount; i++) {
+    const x = 1400 * i / sampleCount;
+    const y = regression.predict(x);
+    // 除了 X 和趨勢線以外，其餘欄位填 null
+    data.addRow( [
+      x,
+      ...Array(data.getNumberOfColumns() - 2).fill(null),
+      y
+    ]);
+  }
+
+  // 將原始資料依照類別放入對應欄位
   rawData.forEach(row => {
 
     const name = row[0];
@@ -179,47 +199,24 @@ function createGroupedScatterData(rawData) {
     // 找出這筆資料屬於第幾個 Series
     const seriesIndex = categories.indexOf(category);
 
-    // 建立一列，先全部填入 null
-    const newRow = [
-			x,
-			...categories.flatMap(() => [null, null])
-		];
-
     // 把 Y 值放到對應的 Series
     newRow[1 + seriesIndex*2] = y;
-    newRow[2 + seriesIndex*2] = `
-      <div style="padding:8px; white-space:nowrap; font-family:Microsoft JhengHei">
-        <b>${name}</b><br>
-        接觸點：${x}<br>
-        DPS：${Math.round(y)}
-      </div>
-    `;
+    newRow[2 + seriesIndex*2] = 
+	  document.getElementById('trendline').checked
+	  ? `<div style="padding:8px; white-space:nowrap; font-family:Microsoft JhengHei">
+      <b>${name}</b><br>
+      接觸點：${x}<br>
+      DPS：${Math.round(y)}<br>
+	  為趨勢線預測值的${y/regression.predict(x)}倍
+      </div>`
+	  : `<div style="padding:8px; white-space:nowrap; font-family:Microsoft JhengHei">
+      <b>${name}</b><br>
+      接觸點：${x}<br>
+      DPS：${Math.round(y)}
+      </div>`;
 
     data.addRow(newRow);
   });
-
-  // 6. 計算所有類別共同的指數趨勢線
-  const regression = calculatePooledTrendline(rawData);
-
-  // 7. 新增一個趨勢線 Series
-  data.addColumn('number', '趨勢線');
-
-  // 8. 產生趨勢線取樣點
-  const sampleCount = 280;
-
-  for (let i = 0; i <= sampleCount; i++) {
-
-    const x = 1400 * i / sampleCount;
-    const y = regression.predict(x);
-
-    // 除了 X 和趨勢線以外，其餘欄位填 null
-    data.addRow( [
-      x,
-      ...Array(data.getNumberOfColumns() - 2).fill(null),
-      y
-    ]);
-  }
-
 
   return {
     data: data,
