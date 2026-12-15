@@ -21,6 +21,7 @@ const maxSlider = document.getElementById('max-slider');
 const track = document.getElementById('track');
 const rangeText = document.getElementById('range-text');
 
+const categoryCount = 3;
 const minGap = 30;
 
 function init() {
@@ -45,7 +46,7 @@ function init() {
 
     // 最後一個 Series 改成折線圖
     series: {
-      3: {	//之後加新類別記得改
+      categoryCount: {
         type: 'scatter',
         lineWidth: 2,
         pointSize: 0
@@ -130,13 +131,13 @@ function loadTable() {
   options.series =
       document.getElementById('trendline').checked
       ? {
-      [categories.length]: {
+      categoryCount: {
         type: 'line',
         lineWidth: 2,
         pointSize: 0
       }}
       : {
-      [categories.length]: {
+      categoryCount: {
         type: 'scatter',
         lineWidth: 2,
         pointSize: 0
