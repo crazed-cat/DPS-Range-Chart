@@ -4,7 +4,13 @@ google.charts.setOnLoadCallback(init);
 // 外部資料
 const dataset = {
   none: '0', red: '1438024126', float: '545386183', black: '1326931744', angle: '265711189',
-  alien: '1362318074', zombie:'205622714', relic: '2039091253', aku: '2140034265', traitless: '1738351081'
+  alien: '1362318074', zombie: '205622714', relic: '2039091253', aku: '2140034265', traitless: '1738351081'
+};
+const categoryNames = {
+  1: '單體攻擊', 2: '範圍攻擊(無溢出)', 3: '範圍攻擊(有溢出)'
+};
+const strengthenRow = {
+  origin: 3, weighted: 4, boosted: 5
 };
 
 let chart;
@@ -25,6 +31,7 @@ function init() {
     hAxis: { title: '射程(接觸點)' },
     vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
     legend: { position: 'top' },
+    tooltip: { isHtml: true },
     trendlines: {},
     explorer: {
       actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
@@ -54,6 +61,10 @@ function init() {
   document
     .getElementById('traitSelector')
     .addEventListener('change',loadTable);
+    
+  document
+    .getElementById('strengthen')
+    .addEventListener('change',loadTable);
 
   minSlider.addEventListener('change', loadTable);
   maxSlider.addEventListener('change', loadTable);
@@ -81,27 +92,22 @@ function loadTable() {
       return;
     }
   
-    data = response.getDataTable();
+  initData = response.getDataTable();
   
-    view = new google.visualization.DataView(data);
-    view.setColumns([
-      2, // X
-      3, { type: 'string', role: 'tooltip', calc: (dt, row) => `${dt.getValue(row,1)}` },
-      4, { type: 'string', role: 'tooltip', calc: (dt, row) => `${dt.getValue(row,1)}` },
-      5, { type: 'string', role: 'tooltip', calc: (dt, row) => `${dt.getValue(row,1)}` }
-    ]);
+  rawData = initData;
 
   filter=document.getElementById('metaOnly').checked
   ? 1:0;
   const rows = [];
 
-  for (let i = 0; i < data.getNumberOfRows(); i++) {
-    if (data.getValue(i, 6) >= filter && data.getValue(i, 7)>minSlider.value*30 && data.getValue(i, 7)<maxSlider.value*30) {
+  for (let i = 0; i < initData.getNumberOfRows(); i++) {
+    if (initData.getValue(i, 6) >= filter && data.getValue(i, 7)>minSlider.value*30 && data.getValue(i, 7)<maxSlider.value*30) {
       rows.push(i);
     }
   }
   
-  view.setRows(rows);
+  rawData.setRows(rows);
+  const result = createGroupedScatterData(rawData);
   
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
@@ -111,10 +117,67 @@ function loadTable() {
       ? { 0: { type: 'exponential' } }
       : {};
   
-  chart.draw(view, options);
-  console.log('loaded');
-  console.log(options);
+  chart.draw(result.data, options);
+  console.log('Chart loaded');
   });
+}
+
+function createGroupedScatterData(rawData) {
+
+    // 1. 建立 DataTable
+    const data = new google.visualization.DataTable();
+    data.addColumn('number', '射程(接觸點)');
+
+    // 2. 找出所有不同的類別
+    const categories = [
+        ...new Set(
+            rawData.map(row => Number(row[8]))
+        )
+    ].sort((a, b) => a - b);
+
+    // 3. 每個類別建立一個 Y 欄位
+    categories.forEach(x => {
+        data.addColumn('number', `${categoryNames[x]}`);
+        data.addColumn({
+            type: 'string', role: 'tooltip', p: { html: true }
+        });
+    });
+
+    // 4. 將原始資料依照類別放入對應欄位
+		const type = strengthenRow[document.getElementById('strengthen').value]
+    rawData.forEach(row => {
+
+        const name = row[1];
+        const x = Number(row[2]);
+        const y = Number(row[type]);
+        const category = Number(row[8]);
+
+        // 找出這筆資料屬於第幾個 Series
+        const seriesIndex = categories.indexOf(category);
+
+        // 建立一列，先全部填入 null
+        const newRow = [
+            x,
+            ...categories.map(() => [null, null])
+        ];
+
+        // 把 Y 值放到對應的 Series
+        newRow[1 + seriesIndex*2] = y;
+        newRow[2 + seriesIndex*2] = `
+            <div style="padding:8px;">
+                <b>${name}</b><br>
+                接觸點：${x}<br>
+                DPS：${y}
+            </div>
+        `;
+
+        data.addRow(newRow);
+    });
+
+    return {
+        data: data,
+        categories: categories
+    };
 }
 
 function updateSlider() {
