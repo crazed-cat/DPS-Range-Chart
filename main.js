@@ -91,20 +91,22 @@ function loadTable() {
     }
   try {
   const initData = response.getDataTable();
+  const rawData = []
   
-  let rawData = new google.visualization.DataView(initData);
-
   let filter=document.getElementById('metaOnly').checked
   ? 1:0;
-  const rows = [];
-  
+  const type = strengthenRow[document.getElementById('strengthen').value]
 	// 忽略試算表第一列的欄名稱
   for (let i = 1; i < initData.getNumberOfRows(); i++) {
     if (initData.getValue(i, 6) >= filter && initData.getValue(i, 7)>minSlider.value*30 && initData.getValue(i, 7)<maxSlider.value*30) {
-      rows.push(i);
+			rawData.push([
+				initData.getValue(r, 1),
+				initData.getValue(r, 2),
+				initData.getValue(r, type),
+				initData.getValue(r, 8)
+			]);
     }
   }
-  rawData.setRows(rows);
 	
   const result = createGroupedScatterData(rawData);
   
@@ -135,7 +137,7 @@ function createGroupedScatterData(rawData) {
   // 2. 找出所有不同的類別
   const categories = [
     ...new Set(
-      rawData.map(row => Number(row[8]))
+      rawData.map(row => Number(row[3]))
     )
   ].sort((a, b) => a - b);
 
@@ -148,13 +150,12 @@ function createGroupedScatterData(rawData) {
   });
 
   // 4. 將原始資料依照類別放入對應欄位
-	const type = strengthenRow[document.getElementById('strengthen').value]
   rawData.forEach(row => {
 
-    const name = row[1];
-    const x = Number(row[2]);
-    const y = Number(row[type]);
-    const category = Number(row[8]);
+    const name = row[0];
+    const x = Number(row[1]);
+    const y = Number(row[2]);
+    const category = Number(row[3]);
 
     // 找出這筆資料屬於第幾個 Series
     const seriesIndex = categories.indexOf(category);
