@@ -92,21 +92,26 @@ function loadTable() {
       return;
     }
   
-  initData = response.getDataTable();
+  const initData = response.getDataTable();
   
-  rawData = initData;
+  let rawData = initData;
 
   filter=document.getElementById('metaOnly').checked
   ? 1:0;
   const rows = [];
 
   for (let i = 0; i < initData.getNumberOfRows(); i++) {
-    if (initData.getValue(i, 6) >= filter && data.getValue(i, 7)>minSlider.value*30 && data.getValue(i, 7)<maxSlider.value*30) {
+    if (initData.getValue(i, 6) >= filter && initData.getValue(i, 7)>minSlider.value*30 && initData.getValue(i, 7)<maxSlider.value*30) {
       rows.push(i);
     }
   }
-  
   rawData.setRows(rows);
+	
+  rawData = rawData.filter(row =>
+    row[0] !== null &&
+    row[0] !== undefined &&
+    String(row[0]).trim() !== ''
+	);
   const result = createGroupedScatterData(rawData);
   
   options.vAxis.logScale =
@@ -124,60 +129,60 @@ function loadTable() {
 
 function createGroupedScatterData(rawData) {
 
-    // 1. 建立 DataTable
-    const data = new google.visualization.DataTable();
-    data.addColumn('number', '射程(接觸點)');
+  // 1. 建立 DataTable
+  const data = new google.visualization.DataTable();
+  data.addColumn('number', '射程(接觸點)');
 
-    // 2. 找出所有不同的類別
-    const categories = [
-        ...new Set(
-            rawData.map(row => Number(row[8]))
-        )
-    ].sort((a, b) => a - b);
+  // 2. 找出所有不同的類別
+  const categories = [
+    ...new Set(
+      rawData.map(row => Number(row[8]))
+    )
+  ].sort((a, b) => a - b);
 
-    // 3. 每個類別建立一個 Y 欄位
-    categories.forEach(x => {
-        data.addColumn('number', `${categoryNames[x]}`);
-        data.addColumn({
-            type: 'string', role: 'tooltip', p: { html: true }
-        });
+  // 3. 每個類別建立一個 Y 欄位
+  categories.forEach(x => {
+    data.addColumn('number', `${categoryNames[x]}`);
+    data.addColumn({
+      type: 'string', role: 'tooltip', p: { html: true }
     });
+  });
 
-    // 4. 將原始資料依照類別放入對應欄位
-		const type = strengthenRow[document.getElementById('strengthen').value]
-    rawData.forEach(row => {
+  // 4. 將原始資料依照類別放入對應欄位
+	const type = strengthenRow[document.getElementById('strengthen').value]
+  rawData.forEach(row => {
 
-        const name = row[1];
-        const x = Number(row[2]);
-        const y = Number(row[type]);
-        const category = Number(row[8]);
+    const name = row[1];
+    const x = Number(row[2]);
+    const y = Number(row[type]);
+    const category = Number(row[8]);
 
-        // 找出這筆資料屬於第幾個 Series
-        const seriesIndex = categories.indexOf(category);
+    // 找出這筆資料屬於第幾個 Series
+    const seriesIndex = categories.indexOf(category);
 
-        // 建立一列，先全部填入 null
-        const newRow = [
-            x,
-            ...categories.map(() => [null, null])
-        ];
+    // 建立一列，先全部填入 null
+    const newRow = [
+      x,
+      ...categories.map(() => [null, null])
+    ];
 
-        // 把 Y 值放到對應的 Series
-        newRow[1 + seriesIndex*2] = y;
-        newRow[2 + seriesIndex*2] = `
-            <div style="padding:8px;">
-                <b>${name}</b><br>
-                接觸點：${x}<br>
-                DPS：${y}
-            </div>
-        `;
+    // 把 Y 值放到對應的 Series
+    newRow[1 + seriesIndex*2] = y;
+    newRow[2 + seriesIndex*2] = `
+      <div style="padding:8px;">
+        <b>${name}</b><br>
+        接觸點：${x}<br>
+        DPS：${y}
+      </div>
+    `;
 
-        data.addRow(newRow);
-    });
+    data.addRow(newRow);
+  });
 
-    return {
-        data: data,
-        categories: categories
-    };
+  return {
+    data: data,
+    categories: categories
+  };
 }
 
 function updateSlider() {
