@@ -46,7 +46,7 @@ function init() {
 
     // 最後一個 Series 改成折線圖
     series: {
-      categoryCount: {
+      [categoryCount]: {
         type: 'line',
 		lineWidth: 2,
 		pointSize: 0,
