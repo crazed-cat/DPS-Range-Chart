@@ -122,10 +122,10 @@ function loadTable() {
   
   chart.draw(result.data, options);
 	} catch (error) {
-    document.getElementById('chart').innerHTML =
-        '<pre style="color:red; white-space:pre-wrap;">' +
-        String(error.stack || error) +
-        '</pre>';
+    document.chart.innerHTML =
+      '<pre style="color:red; white-space:pre-wrap;">' +
+      String(error.stack || error) +
+      '</pre>';
 	}
   });
 }
