@@ -162,9 +162,9 @@ function createGroupedScatterData(rawData) {
 
     // 建立一列，先全部填入 null
     const newRow = [
-      x,
-      ...categories.map(() => [null, null])
-    ];
+			x,
+			...categories.flatMap(() => [null, null])
+		];
 
     // 把 Y 值放到對應的 Series
     newRow[1 + seriesIndex*2] = y;
