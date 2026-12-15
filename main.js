@@ -105,11 +105,6 @@ function loadTable() {
   }
   rawData.setRows(rows);
 	
-  rawData = rawData.filter(row =>
-    row[0] !== null &&
-    row[0] !== undefined &&
-    String(row[0]).trim() !== ''
-	);
   const result = createGroupedScatterData(rawData);
   
   options.vAxis.logScale =
