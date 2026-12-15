@@ -28,15 +28,17 @@ function init() {
     title: 'DPS-射程 比較表',
     hAxis: { title: '射程(接觸點)' },
     vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
+	
     legend: { position: 'top' },
     tooltip: { isHtml: true },
     trendlines: {},
+	
     explorer: {
       actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
       axis: 'both',
       keepInBounds: true,
       maxZoomIn: 0.1, maxZoomOut:1.2, zoomDelta:1.2
-    }
+	},
 
 	// 預設所有資料系列都是散點圖
     seriesType: 'scatter',
@@ -44,7 +46,7 @@ function init() {
     // 最後一個 Series 改成折線圖
     series: {
       [categories.length]: {
-        type: 'line',
+        type: 'scatter',
         lineWidth: 2,
         pointSize: 0
       }
@@ -125,10 +127,20 @@ function loadTable() {
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
 
-  options.trendlines =
+  options.series =
       document.getElementById('trendline').checked
-      ? { 0: { type: 'exponential' } }
-      : {};
+      ? {
+      [categories.length]: {
+        type: 'line',
+        lineWidth: 2,
+        pointSize: 0
+      }}
+      : {
+      [categories.length]: {
+        type: 'scatter',
+        lineWidth: 2,
+        pointSize: 0
+      }}
   
   chart.draw(result.data, options);
 	} catch (error) {
