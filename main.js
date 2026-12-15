@@ -37,9 +37,21 @@ function init() {
       keepInBounds: true,
       maxZoomIn: 0.1, maxZoomOut:1.2, zoomDelta:1.2
     }
+
+	// 預設所有資料系列都是散點圖
+    seriesType: 'scatter',
+
+    // 最後一個 Series 改成折線圖
+    series: {
+      [categories.length]: {
+        type: 'line',
+        lineWidth: 2,
+        pointSize: 0
+      }
+    },  
   };
 
-  chart = new google.visualization.ScatterChart(
+  chart = new google.visualization.ComboChart(
     document.getElementById('chart_div')
   );
 
@@ -169,7 +181,7 @@ function createGroupedScatterData(rawData) {
     // 把 Y 值放到對應的 Series
     newRow[1 + seriesIndex*2] = y;
     newRow[2 + seriesIndex*2] = `
-      <div style="padding:8px; white-space:nowrap;">
+      <div style="padding:8px; white-space:nowrap; font-family:Microsoft JhengHei">
         <b>${name}</b><br>
         接觸點：${x}<br>
         DPS：${Math.round(y)}
@@ -179,9 +191,60 @@ function createGroupedScatterData(rawData) {
     data.addRow(newRow);
   });
 
+  // 6. 計算所有類別共同的指數趨勢線
+  const regression = calculatePooledTrendline(rawData);
+
+  // 7. 新增一個趨勢線 Series
+  data.addColumn('number', '趨勢線');
+
+  // 8. 產生趨勢線取樣點
+  const sampleCount = 100;
+
+  for (let i = 0; i <= sampleCount; i++) {
+
+    const x = regression.minX +
+      (regression.maxX - regression.minX) *
+      i / sampleCount;
+    const y = regression.predict(x);
+
+    // 除了 X 和趨勢線以外，其餘欄位填 null
+    data.addRow( [
+      x,
+      ...Array(data.getNumberOfColumns() - 2).fill(null),
+      y
+    ]);
+  }
+
+
   return {
     data: data,
     categories: categories
+  };
+}
+
+function calculatePooledTrendline(rawData) {
+  const points = rawData
+	.map(row => ({
+	  x: Number(row[1]),
+      y: Number(row[2])
+    }))
+  const n = points.length;
+  const sx = points.reduce((s, p) => s + p.x, 0);
+  const sy = points.reduce((s, p) => s + Math.log(p.y), 0);
+  const sxx = points.reduce((s, p) => s + p.x * p.x, 0);
+  const sxy = points.reduce(
+    (s, p) => s + p.x * Math.log(p.y), 0
+  );
+  const b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  const a = (sy - b * sx) / n;
+
+  return {
+    a: a,
+    b: b,
+    predict: x => Math.exp(a + b * x),
+    minX: Math.min(...points.map(p => p.x)),
+    maxX: Math.max(...points.map(p => p.x)),
+    pointCount: n
   };
 }
 
