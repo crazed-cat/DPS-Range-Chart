@@ -52,7 +52,9 @@ function init() {
 		lineWidth: 2,
 		pointSize: 0,
         pointsVisible: false,
-		visibleInLegend: false
+		visibleInLegend: false,
+		dataOpacity: 0.4,
+		tooltip: 'none'
       }
     },  
   };
@@ -131,9 +133,9 @@ function loadTable() {
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
 
-   options.series[categoryCount].dataOpacity =
+   options.series[categoryCount].lineWidth =
      document.getElementById('trendline').checked
-	 ? 0.5:0
+	 ? 2:0
   
   chart.draw(result.data, options);
 	} catch (error) {
