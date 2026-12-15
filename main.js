@@ -208,7 +208,7 @@ function createGroupedScatterData(rawData) {
       <b>${name}</b><br>
       接觸點：${x}<br>
       DPS：${Math.round(y)}<br>
-	  跟趨勢的差距：${y/regression.predict(x)}倍
+	  跟趨勢的差距：${Math.round(y/regression.predict(x)*100)/100}倍
       </div>`
 	  : `<div style="padding:8px; white-space:nowrap; font-family:Microsoft JhengHei">
       <b>${name}</b><br>
