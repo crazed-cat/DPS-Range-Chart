@@ -49,7 +49,7 @@ function init() {
       categoryCount: {
         type: 'line',
 		lineWidth: 0,
-        pointSize: 0
+        pointsVisible: false
       }
     },  
   };
@@ -134,13 +134,13 @@ function loadTable() {
       categoryCount: {
         type: 'line',
         lineWidth: 2,
-        pointSize: 0
+        pointsVisible: false
       }}
       : {
       categoryCount: {
         type: 'line',
 		lineWidth: 0,
-        pointSize: 0
+		pointsVisible: false
       }}
   
   chart.draw(result.data, options);
@@ -211,13 +211,11 @@ function createGroupedScatterData(rawData) {
   data.addColumn('number', '趨勢線');
 
   // 8. 產生趨勢線取樣點
-  const sampleCount = 100;
+  const sampleCount = 280;
 
   for (let i = 0; i <= sampleCount; i++) {
 
-    const x = regression.minX +
-      (regression.maxX - regression.minX) *
-      i / sampleCount;
+    const x = 1400 * i / sampleCount;
     const y = regression.predict(x);
 
     // 除了 X 和趨勢線以外，其餘欄位填 null
@@ -255,8 +253,6 @@ function calculatePooledTrendline(rawData) {
     a: a,
     b: b,
     predict: x => Math.exp(a + b * x),
-    minX: Math.min(...points.map(p => p.x)),
-    maxX: Math.max(...points.map(p => p.x)),
     pointCount: n
   };
 }
