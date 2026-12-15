@@ -165,11 +165,6 @@ function createGroupedScatterData(rawData) {
     });
   });
 
-  // 建立一列，先全部填入 null
-  const newRow = [
-    x,
-    ...categories.flatMap(() => [null, null])
-  ];
   // 新增一個趨勢線 Series
   data.addColumn('number', '趨勢線');
 
@@ -196,6 +191,12 @@ function createGroupedScatterData(rawData) {
     const y = Number(row[2]);
     const category = Number(row[3]);
 
+	// 建立一列，先全部填入 null
+    const newRow = [
+      x,
+      ...Array(data.getNumberOfColumns() - 1).fill(null)
+    ];
+
     // 找出這筆資料屬於第幾個 Series
     const seriesIndex = categories.indexOf(category);
 
@@ -207,7 +208,7 @@ function createGroupedScatterData(rawData) {
       <b>${name}</b><br>
       接觸點：${x}<br>
       DPS：${Math.round(y)}<br>
-	  為趨勢線預測值的${y/regression.predict(x)}倍
+	  跟趨勢的差距：${y/regression.predict(x)}倍
       </div>`
 	  : `<div style="padding:8px; white-space:nowrap; font-family:Microsoft JhengHei">
       <b>${name}</b><br>
