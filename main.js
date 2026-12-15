@@ -97,8 +97,9 @@ function loadTable() {
   let filter=document.getElementById('metaOnly').checked
   ? 1:0;
   const rows = [];
-
-  for (let i = 0; i < initData.getNumberOfRows(); i++) {
+  
+	// 忽略試算表第一列的欄名稱
+  for (let i = 1; i < initData.getNumberOfRows(); i++) {
     if (initData.getValue(i, 6) >= filter && initData.getValue(i, 7)>minSlider.value*30 && initData.getValue(i, 7)<maxSlider.value*30) {
       rows.push(i);
     }
