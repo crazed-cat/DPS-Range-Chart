@@ -45,7 +45,7 @@ function init() {
 
     // 最後一個 Series 改成折線圖
     series: {
-      [categories.length]: {
+      3: {	//之後加新類別記得改
         type: 'scatter',
         lineWidth: 2,
         pointSize: 0
