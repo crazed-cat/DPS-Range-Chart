@@ -47,8 +47,8 @@ function init() {
     // 最後一個 Series 改成折線圖
     series: {
       categoryCount: {
-        type: 'scatter',
-        lineWidth: 2,
+        type: 'line',
+		lineWidth: 0,
         pointSize: 0
       }
     },  
@@ -138,8 +138,8 @@ function loadTable() {
       }}
       : {
       categoryCount: {
-        type: 'scatter',
-        lineWidth: 2,
+        type: 'line',
+		lineWidth: 0,
         pointSize: 0
       }}
   
