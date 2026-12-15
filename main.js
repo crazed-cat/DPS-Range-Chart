@@ -92,7 +92,7 @@ function loadTable() {
   try {
   const initData = response.getDataTable();
   
-  let rawData = initData;
+  let rawData = new google.visualization.DataView(initData);
 
   let filter=document.getElementById('metaOnly').checked
   ? 1:0;
