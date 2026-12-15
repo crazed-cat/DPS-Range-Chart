@@ -14,8 +14,6 @@ const strengthenRow = {
 };
 
 let chart;
-let data;
-let view;
 let options;
 
 const minSlider = document.getElementById('min-slider');
