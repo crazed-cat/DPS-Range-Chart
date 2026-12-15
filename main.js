@@ -49,6 +49,7 @@ function init() {
       categoryCount: {
         type: 'line',
 		lineWidth: 0,
+		pointSize: 0,
         pointsVisible: false
       }
     },  
@@ -133,14 +134,16 @@ function loadTable() {
       ? {
       categoryCount: {
         type: 'line',
-        lineWidth: 2,
+		lineWidth: 0,
+		pointSize: 0,
         pointsVisible: false
       }}
       : {
       categoryCount: {
         type: 'line',
 		lineWidth: 0,
-		pointsVisible: false
+		pointSize: 0,
+        pointsVisible: false
       }}
   
   chart.draw(result.data, options);
