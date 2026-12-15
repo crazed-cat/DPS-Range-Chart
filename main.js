@@ -48,9 +48,11 @@ function init() {
     series: {
       [categoryCount]: {
         type: 'line',
+		color: '#000000',
 		lineWidth: 2,
 		pointSize: 0,
-        pointsVisible: false
+        pointsVisible: false,
+		visibleInLegend: false
       }
     },  
   };
@@ -129,22 +131,9 @@ function loadTable() {
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
 
-  // options.series =
-  //     document.getElementById('trendline').checked
-  //     ? {
-  //     categoryCount: {
-  //       type: 'line',
-		// lineWidth: 2,
-		// pointSize: 0.001,
-  //       pointsVisible: false
-  //     }}
-  //     : {
-  //     categoryCount: {
-  //       type: 'line',
-		// lineWidth: 0,
-		// pointSize: 0.001,
-  //       pointsVisible: false
-  //     }}
+   options.series[categoryCount].dataOpacity =
+     document.getElementById('trendline').checked
+	 ? 0.5:0
   
   chart.draw(result.data, options);
 	} catch (error) {
