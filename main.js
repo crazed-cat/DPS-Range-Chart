@@ -97,7 +97,7 @@ function loadTable() {
   ? 1:0;
   const type = strengthenRow[document.getElementById('strengthen').value]
 	// 忽略試算表第一列的欄名稱
-  for (let i = 1; i < initData.getNumberOfRows(); i++) {
+  for (let i = 0; i < initData.getNumberOfRows(); i++) {
     if (initData.getValue(i, 6) >= filter && initData.getValue(i, 7)>minSlider.value*30 && initData.getValue(i, 7)<maxSlider.value*30) {
 			rawData.push([
 				initData.getValue(i, 1),
