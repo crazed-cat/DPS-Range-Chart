@@ -13,7 +13,9 @@ const strengthenRow = {
   origin: 3, weighted: 4, boosted: 5
 };
 
-let chart;
+const chart = new google.visualization.ComboChart(
+    document.getElementById('chart_div')
+);
 let options;
 
 const minSlider = document.getElementById('min-slider');
@@ -54,10 +56,6 @@ function init() {
       }
     },  
   };
-
-  chart = new google.visualization.ComboChart(
-    document.getElementById('chart_div')
-  );
 
   // UI 綁定
   document
