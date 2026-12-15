@@ -89,7 +89,7 @@ function loadTable() {
       console.error('Error in query: ' + response.getMessage());
       return;
     }
-  
+  try {
   const initData = response.getDataTable();
   
   let rawData = initData;
@@ -121,7 +121,12 @@ function loadTable() {
       : {};
   
   chart.draw(result.data, options);
-  console.log('Chart loaded');
+	} catch (error) {
+    document.getElementById('chart').innerHTML =
+        '<pre style="color:red; white-space:pre-wrap;">' +
+        String(error.stack || error) +
+        '</pre>';
+	}
   });
 }
 
