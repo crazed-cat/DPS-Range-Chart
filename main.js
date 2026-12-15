@@ -47,14 +47,14 @@ function init() {
     // 最後一個 Series 改成折線圖
     series: {
       [categoryCount]: {
-        type: 'line',
+		type: 'line',
 		color: '#000000',
 		lineWidth: 2,
 		pointSize: 0,
-        pointsVisible: false,
+		pointsVisible: false,
 		visibleInLegend: false,
 		dataOpacity: 0.4,
-		tooltip: 'none'
+		enableInteractivity: false
       }
     },  
   };
