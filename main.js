@@ -172,7 +172,7 @@ function createGroupedScatterData(rawData) {
       <div style="padding:8px;">
         <b>${name}</b><br>
         接觸點：${x}<br>
-        DPS：${y}
+        DPS：${Math.round(y)}
       </div>
     `;
 
