@@ -169,7 +169,7 @@ function createGroupedScatterData(rawData) {
     // 把 Y 值放到對應的 Series
     newRow[1 + seriesIndex*2] = y;
     newRow[2 + seriesIndex*2] = `
-      <div style="padding:8px;">
+      <div style="padding:8px; white-space:nowrap;">
         <b>${name}</b><br>
         接觸點：${x}<br>
         DPS：${Math.round(y)}
