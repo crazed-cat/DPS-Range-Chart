@@ -27,7 +27,7 @@ const minGap = 30;
 function init() {
   options = {
     title: 'DPS-射程 比較表',
-    hAxis: { title: '射程(接觸點)' },
+    hAxis: { title: '射程(接觸點)', minValue:0 },
     vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
 	
     legend: { position: 'top' },
