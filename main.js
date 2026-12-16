@@ -24,27 +24,6 @@ const rangeText = document.getElementById('range-text');
 const minGap = 30;
 
 function init() {
-  options = {
-    title: 'DPS-射程 比較表',
-    hAxis: { title: '射程(接觸點)', minValue:0 },
-    vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
-	
-    legend: { position: 'top' },
-    tooltip: { isHtml: true },
-    trendlines: {},
-	
-    explorer: {
-      actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
-      axis: 'both',
-      keepInBounds: true,
-      maxZoomIn: 0.1, maxZoomOut:1.2, zoomDelta:1.2
-	  },
-
-	  // 預設所有資料系列都是散點圖
-    seriesType: 'scatter',
-    },  
-  };
-
   chart = new google.visualization.ComboChart(
     document.getElementById('chart_div')
   );
@@ -116,19 +95,37 @@ function loadTable() {
 	
   const result = createGroupedScatterData(rawData);
   
+  options = {
+    title: 'DPS-射程 比較表',
+    hAxis: { title: '射程(接觸點)', minValue:0 },
+    vAxis: { title: 'DPS(秒平均輸出)', logScale:'false' },
+	
+    legend: { position: 'top' },
+    tooltip: { isHtml: true },
+	
+    explorer: {
+      actions: ['scrollToZoom', 'dragToPan', 'rightClickToReset'],
+      axis: 'both',
+      keepInBounds: true,
+      maxZoomIn: 0.1, maxZoomOut:1.2, zoomDelta:1.2
+	  },
+
+	  // 預設所有資料系列都是散點圖
+    seriesType: 'scatter',
+    // 最後一個 Series 改成折線圖
+    series: {
+      [result.categories.length]: {
+		    type: 'line',
+		    color: '#000000',
+		    pointSize: 0,
+		    visibleInLegend: false,
+		    dataOpacity: 0.4,
+		    enableInteractivity: false
+      }
+    },
+  };
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
-    
-  // 最後一個 Series 改成折線圖
-  options.series[result.categories.length] = {
-		type: 'line',
-		color: '#000000',
-		pointSize: 0,
-		pointsVisible: false,
-		visibleInLegend: false,
-		dataOpacity: 0.4,
-		enableInteractivity: false
-    }
 
   options.series[result.categories.length].lineWidth =
     document.getElementById('trendline').checked
