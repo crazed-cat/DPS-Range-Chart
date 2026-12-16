@@ -21,7 +21,6 @@ const maxSlider = document.getElementById('max-slider');
 const track = document.getElementById('track');
 const rangeText = document.getElementById('range-text');
 
-const categoryCount = 3;
 const minGap = 30;
 
 function init() {
@@ -39,23 +38,10 @@ function init() {
       axis: 'both',
       keepInBounds: true,
       maxZoomIn: 0.1, maxZoomOut:1.2, zoomDelta:1.2
-	},
+	  },
 
-	// 預設所有資料系列都是散點圖
+	  // 預設所有資料系列都是散點圖
     seriesType: 'scatter',
-
-    // 最後一個 Series 改成折線圖
-    series: {
-      [categoryCount]: {
-		type: 'line',
-		color: '#000000',
-		lineWidth: 2,
-		pointSize: 0,
-		pointsVisible: false,
-		visibleInLegend: false,
-		dataOpacity: 0.4,
-		enableInteractivity: false
-      }
     },  
   };
 
@@ -132,10 +118,21 @@ function loadTable() {
   
   options.vAxis.logScale =
     document.getElementById('logToggle').checked;
+    
+  // 最後一個 Series 改成折線圖
+  options.series[result.categories.length] = {
+		type: 'line',
+		color: '#000000',
+		pointSize: 0,
+		pointsVisible: false,
+		visibleInLegend: false,
+		dataOpacity: 0.4,
+		enableInteractivity: false
+    }
 
-   options.series[categoryCount].lineWidth =
-     document.getElementById('trendline').checked
-	 ? 2:0
+  options.series[result.categories.length].lineWidth =
+    document.getElementById('trendline').checked
+    ? 2:0;
   
   chart.draw(result.data, options);
 	} catch (error) {
